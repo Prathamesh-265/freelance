@@ -1,9 +1,43 @@
 import Reveal from "../components/Reveal";
 
 const verses = [
-  { ref: "Book 0:00", text: "Favorite verse text goes here." },
-  { ref: "Book 0:00", text: "Favorite verse text goes here." },
-  { ref: "Book 0:00-00", text: "Favorite verse text goes here." },
+  {
+    ref: "2 Corinthians 4:6-8",
+    text: (
+      <>
+        For it is the God who commanded light to shine out of darkness, who has shone in our
+        hearts to give the light of the knowledge of the glory of God in the face of Jesus
+        Christ. <sup>7</sup> But we have this treasure in earthen vessels, that the excellence
+        of the power may be of God and not of us. <sup>8</sup> We are hard pressed on every
+        side, yet not crushed; we are perplexed, but not in despair;
+      </>
+    ),
+  },
+  {
+    ref: "John 1:3-9",
+    text: (
+      <>
+        Through him all things were made; without him nothing was made that has been made.{" "}
+        <sup>4</sup> In him was life, and that life was the light of all mankind.{" "}
+        <sup>5</sup> The light shines in the darkness, and the darkness has not overcome it.{" "}
+        <sup>6</sup> There was a man sent from God whose name was John. <sup>7</sup> He came as
+        a witness to testify concerning that light, so that through him all might believe.{" "}
+        <sup>8</sup> He himself was not the light; he came only as a witness to the light.{" "}
+        <sup>9</sup> The true light that gives light to everyone was coming into the world.
+      </>
+    ),
+  },
+  {
+    ref: "Genesis 1:3-5",
+    text: (
+      <>
+        And God said, “Let there be light,” and there was light. <sup>4</sup> God saw that the
+        light was good, and he separated the light from the darkness. <sup>5</sup> God called
+        the light “day,” and the darkness he called “night.” And there was evening, and there
+        was morning—the first day.
+      </>
+    ),
+  },
 ];
 
 export default function Pastors() {
@@ -37,12 +71,12 @@ export default function Pastors() {
 
             {/* Text */}
             <Reveal variant="right" delay={150}>
-              <h3 className="font-serif text-3xl md:text-4xl">Pastor Names Here</h3>
+              <h3 className="font-serif text-3xl md:text-4xl">Bro. Njoge Ricky Emma</h3>
 
               <div className="mt-6 space-y-6 text-xl leading-relaxed text-slate-600">
-                <p>Paragraph one: ministry background and calling.</p>
-                <p>Paragraph two: travels, missions, and experience.</p>
-                <p>Paragraph three: family and personal details.</p>
+                <p>Vision from God.</p>
+<p><strong className="text-ink">Travels:</strong> all over Kampala State, Western Uganda and Kenya.</p>
+<p><strong className="text-ink">Family:</strong> Father of 5 children with a good spiritual life.</p>
               </div>
 
               <p className="mt-10 text-xl text-slate-600">Favorite life verses:</p>

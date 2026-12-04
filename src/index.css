@@ -65,3 +65,181 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+/* ---------- elegant backgrounds ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(176, 141, 87, 0.16), transparent 60%),
+    radial-gradient(800px 600px at -10% 45%, rgba(23, 40, 63, 0.07), transparent 60%),
+    linear-gradient(180deg, #fbf9f5, #f5efe5);
+}
+
+section.bg-white {
+  background:
+    radial-gradient(700px 300px at 0% 0%, rgba(176, 141, 87, 0.12), transparent 70%),
+    linear-gradient(180deg, #f6f0e6, #f0e8da);
+}
+
+section.bg-ink,
+footer.bg-ink {
+  position: relative;
+  background:
+    radial-gradient(700px 280px at 80% 0%, rgba(176, 141, 87, 0.18), transparent 70%),
+    radial-gradient(600px 300px at 0% 100%, rgba(255, 255, 255, 0.04), transparent 70%),
+    linear-gradient(180deg, #0f1b2d, #14263d);
+}
+section.bg-ink::before,
+footer.bg-ink::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 141, 87, 0.7), transparent);
+}
+
+::selection {
+  background: rgba(176, 141, 87, 0.3);
+}
+/* ---------- background design ---------- */
+
+/* faint dotted texture (replaces the earlier body::before background) */
+body::before {
+  background:
+    radial-gradient(rgba(15, 27, 45, 0.06) 1px, transparent 1.6px) 0 0 / 28px 28px,
+    radial-gradient(900px 500px at 85% -5%, rgba(176, 141, 87, 0.16), transparent 60%),
+    radial-gradient(800px 600px at -10% 45%, rgba(23, 40, 63, 0.07), transparent 60%),
+    linear-gradient(180deg, #fbf9f5, #f5efe5);
+}
+
+/* sunrise rays at the top of every page */
+main {
+  position: relative;
+}
+main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 760px;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 0%,
+    rgba(176, 141, 87, 0.14) 0deg 3deg,
+    transparent 3deg 10deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse 65% 100% at 50% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 65% 100% at 50% 0%, #000 0%, transparent 72%);
+}
+
+/* gold hairline borders */
+section.bg-white {
+  border-color: rgba(176, 141, 87, 0.35);
+}
+div.bg-white,
+article.bg-white {
+  border: 1px solid rgba(176, 141, 87, 0.28);
+}
+
+/* small gold line under each page title */
+main h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin: 1.75rem auto 0;
+  background: linear-gradient(90deg, transparent, #b08d57, transparent);
+}
+/* ---------- LIGHT RINGS + ARCH TRIM ---------- */
+main { background-image: none; }
+main::after { content: none; }
+
+body::before {
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(176, 141, 87, 0.18), transparent 60%),
+    radial-gradient(800px 600px at -10% 45%, rgba(23, 40, 63, 0.08), transparent 60%),
+    linear-gradient(180deg, #fbf9f5, #f4ecdf);
+}
+
+main > section,
+footer.bg-ink { position: relative; isolation: isolate; }
+
+/* plain sections: soft warm tint + gold hairline, always full screen width */
+main > section:not([class*="bg-"]):not(:first-of-type)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(176, 141, 87, 0.07));
+  box-shadow: inset 0 1px 0 rgba(176, 141, 87, 0.28);
+}
+
+/* sand sections */
+section.bg-white {
+  background:
+    radial-gradient(700px 320px at 100% 0%, rgba(176, 141, 87, 0.16), transparent 70%),
+    linear-gradient(180deg, #f6eee0, #eee3d0);
+}
+div.bg-white,
+article.bg-white { background-color: rgba(255, 253, 249, 0.94); }
+
+/* dark sections: navy, gold glow, scalloped arch trim along the bottom edge */
+section.bg-ink {
+  background:
+    radial-gradient(circle at 50% 100%, transparent 0 24px, rgba(217, 194, 154, 0.45) 24px 25px, transparent 25px) 0 100% / 50px 25px repeat-x,
+    radial-gradient(700px 280px at 80% 0%, rgba(176, 141, 87, 0.22), transparent 70%),
+    linear-gradient(180deg, #0f1b2d, #14263d);
+}
+footer.bg-ink {
+  background:
+    radial-gradient(700px 280px at 80% 0%, rgba(176, 141, 87, 0.22), transparent 70%),
+    linear-gradient(180deg, #0f1b2d, #14263d);
+}
+
+/* ripples of light, alternating left / right down the page */
+main > section:not([class*="bg-"]):not(:first-of-type)::after,
+main > section.bg-white::after,
+main > section.bg-ink::after,
+footer.bg-ink::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: -1;
+  pointer-events: none;
+  --ring: rgba(176, 141, 87, 0.3);
+  --r: 600px;
+}
+main > section:nth-of-type(odd)::after,
+footer.bg-ink::after {
+  background: repeating-radial-gradient(circle at 0% 50%, transparent 0 46px, var(--ring) 46px 47.5px);
+  -webkit-mask-image: radial-gradient(circle var(--r) at 0% 50%, #000, transparent);
+  mask-image: radial-gradient(circle var(--r) at 0% 50%, #000, transparent);
+}
+main > section:nth-of-type(even)::after {
+  background: repeating-radial-gradient(circle at 100% 50%, transparent 0 46px, var(--ring) 46px 47.5px);
+  -webkit-mask-image: radial-gradient(circle var(--r) at 100% 50%, #000, transparent);
+  mask-image: radial-gradient(circle var(--r) at 100% 50%, #000, transparent);
+}
+section.bg-ink::after,
+footer.bg-ink::after { --ring: rgba(217, 194, 154, 0.2); }
+
+@media (max-width: 767px) {
+  main > section::after,
+  footer.bg-ink::after { --r: 260px; }
+}

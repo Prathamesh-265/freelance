@@ -51,13 +51,19 @@ export default function Footer() {
   alt="LLB logo"
   className="mx-auto mt-8 h-20 w-20 rounded-full bg-white object-contain p-1"
 />
-<p className="mt-4 font-serif text-2xl text-white">LLB</p>
-        <p className="mt-2 text-base text-white/60">Street Address, City, State ZIP</p>
+<p className="mt-4 font-serif text-2xl text-white">Let Light Be Njoge Ministries</p>
+        <p className="mt-2 text-base text-white/60">Setta Jomay State, Kampala, Uganda</p>
+<a
+  href="mailto:rickyemma00@gmail.com"
+  className="mt-2 inline-block text-base text-white/80 transition-colors hover:text-accent"
+>
+  rickyemma00@gmail.com
+</a>
       </div>
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-sm text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} Ministry Name. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Let Light Be Njoge Ministries. All rights reserved.</p>
           <p>Powered by Your Name</p>
         </div>
       </div>

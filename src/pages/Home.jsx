@@ -1,5 +1,10 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 
+// Paste the YouTube video ID here (the part after "v=" in the link)
+const YOUTUBE_ID = "";
+// Put the circle photo path here when the client sends it, e.g. "/images/focus.jpg"
+const CIRCLE_IMG = "";
+
 /* ---------- helpers ---------- */
 
 function Reveal({ children, className = "", delay = 0, variant = "" }) {
@@ -135,14 +140,38 @@ function VideoCard({ title, src, poster }) {
 /* ---------- page ---------- */
 
 export default function Home() {
-  const submit = (e) => e.preventDefault();
+  const [status, setStatus] = useState({});
+
+const send = (key, subject) => async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  setStatus((s) => ({ ...s, [key]: "sending" }));
+  try {
+    const data = new FormData(form);
+    data.append("_subject", subject);
+    data.append("_captcha", "false");
+    const res = await fetch("https://formsubmit.co/ajax/rickyemma00@gmail.com", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: data,
+    });
+    if (!res.ok) throw new Error();
+    form.reset();
+    setStatus((s) => ({ ...s, [key]: "sent" }));
+  } catch {
+    setStatus((s) => ({ ...s, [key]: "error" }));
+  }
+};
+
+const label = (key, idle) =>
+  status[key] === "sending" ? "Sending…" : status[key] === "sent" ? "Sent ✓" : status[key] === "error" ? "Try again" : idle;
 
   return (
     <main className="overflow-x-clip">
       {/* Hero */}
       <section className="mx-auto max-w-5xl px-6 pb-20 pt-16 text-center">
         <h1 className="mx-auto max-w-3xl font-serif text-5xl font-semibold leading-tight md:text-7xl">
-          <Words text="Main Headline Goes Here" />
+         <Words text="Let Light Be Njoge Ministries" />
         </h1>
         <p
           className="word mx-auto mt-6 max-w-xl text-xl text-slate-600 md:text-2xl"
@@ -189,13 +218,24 @@ export default function Home() {
       <section className="border-y border-slate-200 bg-white py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
           <Reveal variant="left">
-            <Ph label="Social media banner" className="aspect-[2/1] w-full rounded-xl" />
+           {YOUTUBE_ID ? (
+  <iframe
+    src={`https://www.youtube.com/embed/${YOUTUBE_ID}`}
+    title="Ministry video"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+    className="aspect-video w-full rounded-xl border-0 shadow-xl"
+  />
+) : (
+  <Ph label="YouTube video" className="aspect-video w-full rounded-xl" />
+)}
           </Reveal>
           <Reveal variant="right" delay={150}>
             <Eyebrow>Our purpose</Eyebrow>
             <H2>Mission Statement</H2>
             <p className="mt-4 text-xl text-slate-600 md:text-2xl">
-              Two or three sentences describing the mission of the ministry.
+              Winning souls back to Christ.
             </p>
           </Reveal>
         </div>
@@ -207,14 +247,22 @@ export default function Home() {
           <Reveal variant="left">
             <H2>Focus Area One</H2>
             <div className="mt-6">
-              <List items={["Point one", "Point two", "Point three"]} />
+              <List items={["Prophecies", "Healing", "Deliverance"]} />
             </div>
           </Reveal>
           <Reveal variant="right" delay={150} className="flex justify-center md:justify-end">
-            <Ph
-              label="Portrait"
-              className="aspect-square w-full max-w-sm rounded-full shadow-xl ring-8 ring-white"
-            />
+           {CIRCLE_IMG ? (
+  <img
+    src={CIRCLE_IMG}
+    alt=""
+    className="aspect-square w-full max-w-sm rounded-full object-cover shadow-xl ring-8 ring-white"
+  />
+) : (
+  <Ph
+    label="Photo coming soon"
+    className="aspect-square w-full max-w-sm rounded-full shadow-xl ring-8 ring-white"
+  />
+)}
           </Reveal>
         </div>
       </section>
@@ -232,7 +280,7 @@ export default function Home() {
           <Reveal variant="right" delay={150}>
             <H2>Focus Area Two</H2>
             <div className="mt-6">
-              <List items={["Point one", "Point two", "Point three", "Point four", "Point five"]} />
+             <List items={["Kolo", "Roofing Industrial Area, Namanve", "Setta", "Buwanyi", "Nantabulriwa Ward"]} />
             </div>
           </Reveal>
         </div>
@@ -243,10 +291,10 @@ export default function Home() {
         <Reveal className="mx-auto max-w-xl px-6">
           <H2 light>Subscribe</H2>
           <p className="mt-3 text-xl text-white/70">Sign up to receive our newsletter.</p>
-          <form onSubmit={submit} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <input type="email" required placeholder="Email address" className={`${inputCls} flex-1`} />
-            <Btn type="submit">Sign Up</Btn>
-          </form>
+          <form onSubmit={send("subscribe", "New newsletter signup")} className="mt-8 flex flex-col gap-3 sm:flex-row">
+  <input name="email" type="email" required placeholder="Email address" className={`${inputCls} flex-1`} />
+  <Btn type="submit" disabled={status.subscribe === "sending"}>{label("subscribe", "Sign Up")}</Btn>
+</form>
         </Reveal>
       </section>
 
@@ -256,16 +304,21 @@ export default function Home() {
           <div className="text-center">
             <Eyebrow>Contact us</Eyebrow>
             <H2>Inquiries &amp; Prayer Requests</H2>
+<a
+  href="mailto:rickyemma00@gmail.com"
+  className="mt-4 inline-block text-xl text-accent transition-colors hover:text-accent-dark"
+>
+  rickyemma00@gmail.com
+</a>
           </div>
-          <form onSubmit={submit} className="mt-10 space-y-4">
-            <input type="text" placeholder="Name" className={inputCls} />
-            <input type="email" required placeholder="Email *" className={inputCls} />
-            <textarea rows={6} placeholder="Message" className={`${inputCls} resize-y`} />
-            <div className="pt-2 text-center"><Btn type="submit">Send</Btn></div>
-            <p className="pt-2 text-center text-base text-slate-500">
-              Protected by reCAPTCHA. Privacy Policy and Terms of Service apply.
-            </p>
-          </form>
+          <form onSubmit={send("contact", "New message from the website")} className="mt-10 space-y-4">
+  <input name="name" type="text" placeholder="Name" className={inputCls} />
+  <input name="email" type="email" required placeholder="Email *" className={inputCls} />
+  <textarea name="message" rows={6} placeholder="Message" className={`${inputCls} resize-y`} />
+  <div className="pt-2 text-center">
+    <Btn type="submit" disabled={status.contact === "sending"}>{label("contact", "Send")}</Btn>
+  </div>
+</form>
         </Reveal>
       </section>
 

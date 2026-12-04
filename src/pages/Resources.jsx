@@ -57,7 +57,7 @@ export default function Resources() {
           <Reveal variant="left">
             <h2 className="font-serif text-4xl md:text-5xl">Our Vision</h2>
             <div className="mt-6 space-y-5 text-xl leading-relaxed text-slate-600">
-              <p>Paragraph describing the resource and who it is for.</p>
+              <p>Glory of God to be seen in us by the light of God.</p>
               <p>Second paragraph about availability, languages, or how to get a copy.</p>
             </div>
           </Reveal>
