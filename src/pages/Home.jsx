@@ -247,7 +247,7 @@ const label = (key, idle) =>
           <Reveal variant="left">
             <H2>Focus Area One</H2>
             <div className="mt-6">
-              <List items={["Prophecies", "Healing", "Deliverance"]} />
+              <List items={["Prophsies", "Healing", "Deliverance"]} />
             </div>
           </Reveal>
           <Reveal variant="right" delay={150} className="flex justify-center md:justify-end">
